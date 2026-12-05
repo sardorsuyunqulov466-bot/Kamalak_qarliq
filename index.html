@@ -1,0 +1,564 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kamalak Ko'zmunchoq</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Layout: suzuvchi pill-menyu, ulkan sarlavhali hero, rangli bento-kataklar, vertikal vaqt chizig'i, qorong'i aloqa paneli */
+:root{
+  --bg:#f5f6fb; --surface:#ffffff; --ink:#14132b; --muted:#5d5c78; --line:#e3e4f0;
+  --d-red:#ff5a66; --d-orange:#ff9a2e; --d-yellow:#ffcf33; --d-green:#2fbf71; --d-blue:#2f8cff; --d-violet:#8b5cf6;
+  --t-red:#ffd6d9; --t-orange:#ffe0bd; --t-yellow:#ffeba3; --t-green:#c8f1d8; --t-blue:#cfe5ff; --t-violet:#e2d7ff;
+  --on-tile:#14132b; --accent:#14132b; --accent-fg:#ffffff;
+  --panel:#14132b; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#34325a;
+  --font-display:'Unbounded','Arial Rounded MT Bold',system-ui,sans-serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f0e22; --surface:#191836; --ink:#f4f2ff; --muted:#aeabd0; --line:#2d2b52;
+    --t-red:#5a2833; --t-orange:#5a3a1e; --t-yellow:#564a18; --t-green:#1e4a36; --t-blue:#1d3f66; --t-violet:#3d3068;
+    --on-tile:#f4f2ff; --accent:#f4f2ff; --accent-fg:#14132b;
+    --panel:#1f1d42; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#3a3868; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f0e22; --surface:#191836; --ink:#f4f2ff; --muted:#aeabd0; --line:#2d2b52;
+  --t-red:#5a2833; --t-orange:#5a3a1e; --t-yellow:#564a18; --t-green:#1e4a36; --t-blue:#1d3f66; --t-violet:#3d3068;
+  --on-tile:#f4f2ff; --accent:#f4f2ff; --accent-fg:#14132b;
+  --panel:#1f1d42; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#3a3868; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--d-blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.kicker{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.title{font-size:clamp(1.9rem,5vw,3.2rem);margin-top:10px;max-width:16em}
+
+/* floating nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:19;margin-top:10px}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:.95rem;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:flex;align-items:center;gap:2px}
+.links a{text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:99px;color:var(--muted)}
+.links a:hover{color:var(--ink);background:var(--bg)}
+.links a.go{background:var(--accent);color:var(--accent-fg);margin-left:4px}
+.links a.go:hover{background:var(--accent);opacity:.88}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px}
+.pill i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--d-red),var(--d-orange),var(--d-yellow),var(--d-green),var(--d-blue),var(--d-violet),var(--d-red));display:block}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5.2rem);margin-top:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--d-red),var(--d-orange) 30%,var(--d-green) 62%,var(--d-blue) 85%,var(--d-violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);max-width:30em;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:1rem;padding:15px 26px;border-radius:99px;background:var(--accent);color:var(--accent-fg);border:2px solid var(--accent);font-family:var(--font-body);cursor:pointer;transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.arcwrap{position:relative}
+.arc{width:100%;height:auto;display:block;overflow:visible}
+.arc .bead{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.facts span{font-weight:700;font-size:.9rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 16px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.tile{border-radius:30px;padding:28px;color:var(--on-tile);display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:210px;min-width:0}
+.tile .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.tile .ic svg{width:24px;height:24px}
+.tile h3{font-size:1.35rem;margin-bottom:8px}
+.tile p{opacity:.82;font-size:.98rem;max-width:26em}
+.s3{grid-column:span 3}.s2{grid-column:span 2}
+.t-red{background:var(--t-red)}.t-orange{background:var(--t-orange)}.t-yellow{background:var(--t-yellow)}
+.t-green{background:var(--t-green)}.t-blue{background:var(--t-blue)}.t-violet{background:var(--t-violet)}
+
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:36px}
+.grp{border-radius:30px;padding:26px;color:var(--on-tile);min-width:0;display:flex;flex-direction:column;gap:12px}
+.grp .num{font-family:var(--font-display);font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);letter-spacing:-.04em;line-height:1}
+.grp .num small{font-size:.9rem;font-family:var(--font-body);font-weight:800;letter-spacing:0;margin-left:6px}
+.grp h3{font-size:1.15rem}
+.grp p{opacity:.82;font-size:.96rem}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.line li{display:grid;grid-template-columns:20px 64px 1fr;gap:14px;align-items:baseline;padding-block:11px;position:relative}
+.line li i{width:16px;height:16px;border-radius:50%;display:block;align-self:center;box-shadow:0 0 0 5px var(--bg)}
+.line time{font-family:var(--font-display);font-weight:500;font-size:.95rem;font-variant-numeric:tabular-nums}
+.line span{color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);margin-top:16px}
+
+/* why */
+.why{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.why span{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:12px 22px 12px 16px}
+.why i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
+
+/* contact */
+.panel{background:var(--panel);color:var(--panel-fg);border-radius:40px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
+.panel > *{min-width:0}
+.panel .kicker{color:var(--panel-muted)}
+.panel h2{font-size:clamp(1.8rem,4.4vw,2.8rem);margin-top:10px}
+.info{margin-top:28px;display:grid}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding-block:13px;border-top:1px solid var(--panel-line)}
+.info b{color:var(--panel-muted);font-size:.85rem;font-weight:700}
+.info span{overflow-wrap:anywhere}
+form{background:var(--surface);color:var(--ink);border-radius:28px;padding:26px}
+form h3{font-size:1.25rem;margin-bottom:16px}
+label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+input:focus,select:focus{border-color:var(--d-blue);outline:none}
+.msg{margin-top:14px;font-weight:700;font-size:.95rem}
+
+footer{padding-block:36px 48px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero .wrap,.tl,.panel{grid-template-columns:1fr}
+  .arcwrap{max-width:460px}
+  .s3,.s2{grid-column:span 6}
+  .tile{min-height:0}
+  .links a:not(.go){display:none}
+}
+@media (max-width:520px){
+  section{padding-block:52px}
+  .logo span{display:none}
+  .info div{grid-template-columns:1fr;gap:0}
+  .line li{grid-template-columns:20px 54px 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arc .bead{animation:none}.btn{transition:none}}
+</style>
+
+<script>document.documentElement.className+=' js'</script>
+<style>
+/* ===== Animatsiyalar ===== */
+html{overflow-x:clip}
+main,footer{overflow-x:clip}
+section{scroll-margin-top:84px}
+.js .reveal{opacity:0;transform:translateX(var(--x,-80px));transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.in{will-change:auto}
+.links a{transition:background .25s,color .25s}
+.links a.active:not(.go){color:var(--ink);background:var(--bg)}
+.tile,.grp{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover,.grp:hover{transform:translateY(-6px)}
+.js .tile.reveal.in:hover,.js .grp.reveal.in:hover{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .tile:hover,.grp:hover{transform:none}
+}
+</style>
+<style>
+/* ===== Til menyusi va Toshkent vaqti ===== */
+.topbar{padding-top:10px}
+.tb{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:.82rem;font-weight:700}
+.lang{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:inherit;font-weight:800;font-size:.78rem;letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.clock{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;white-space:nowrap;color:var(--muted)}
+.clock .dt{color:var(--muted)}
+.clock .tm{font-family:var(--font-display);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  .tb{font-size:.74rem;gap:6px}
+  .lang button{padding:5px 8px;font-size:.72rem}
+  .clock{padding:6px 10px;gap:6px}
+  .clock .wd{display:none}
+}
+</style>
+<style>
+/* ===== Orqa fon: logotip, rasmlar va katta yozuvlar ===== */
+section{position:relative;overflow:hidden;isolation:isolate}
+section > .wrap{position:relative;z-index:1}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.3;animation:sceneCycle 20s ease-in-out infinite;animation-delay:var(--o,0s)}
+.bg .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--font-display);font-weight:600;letter-spacing:-.04em;line-height:1;
+  color:color-mix(in srgb,var(--ink) 5%,transparent);-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 10%,transparent);
+  animation:wordCycle 20s ease-in-out infinite;animation-delay:var(--o,0s)}
+.bg .word.k{font-size:min(17vw,15rem)}
+.bg .word.z{font-size:min(10.6vw,9.4rem)}
+@keyframes wordCycle{0%,28%{opacity:1}46%,82%{opacity:0}100%{opacity:1}}
+@keyframes sceneCycle{0%,28%{opacity:.32}46%,82%{opacity:1}100%{opacity:.32}}
+.bg svg g[class]{transform-box:fill-box;transform-origin:center}
+.bg-drift{animation:bgdrift 40s ease-in-out infinite alternate}
+.bg-rise{animation:bgrise 10s ease-in-out infinite alternate}
+.bg-bob{animation:bgbob 8s ease-in-out infinite alternate}
+.bg-sway{animation:bgsway 7s ease-in-out infinite alternate;transform-origin:50% 0}
+.bg-spin{animation:bgspin 70s linear infinite}
+.bg-twinkle{animation:bgtwinkle 4s ease-in-out infinite}
+.bg-pulse{animation:bgpulse 9s ease-in-out infinite}
+@keyframes bgdrift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes bgrise{from{transform:translateY(26px) rotate(-3deg)}to{transform:translateY(-26px) rotate(3deg)}}
+@keyframes bgbob{from{transform:translateY(-12px) rotate(-4deg)}to{transform:translateY(12px) rotate(4deg)}}
+@keyframes bgsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bgspin{to{transform:rotate(360deg)}}
+@keyframes bgtwinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes bgpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ===== Tashkilot nomi kattaroq ===== */
+.logo{font-size:1.1rem;gap:12px}
+.logo svg{width:34px;height:34px}
+.brand-big{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:22px}
+.brand-big svg{width:1.15em;height:1.15em;flex:none}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.4rem);margin-top:18px}
+.fbrand{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin-bottom:22px}
+.fbrand svg{width:1.1em;height:1.1em;flex:none}
+.links a.go{white-space:nowrap}
+@media (max-width:520px){.links a.go{font-size:.82rem;padding:8px 12px}.logo span{display:inline;font-size:.78rem}.logo{gap:8px}.logo svg{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){
+  .bg svg,.bg .word,.bg svg g[class]{animation:none!important}
+  .bg svg{opacity:.7}.bg .word{opacity:.6}
+}
+</style>
+<style>
+/* ===== Barcha qurilmalarga moslashish ===== */
+body{font-size:1.0625rem}
+/* planshet: menyu havolalari ko'rinib tursin */
+@media (min-width:641px) and (max-width:860px){
+  .links a:not(.go){display:inline-block;padding:8px 10px;font-size:.85rem}
+}
+/* juda kichik telefonlar (320px) */
+@media (max-width:360px){
+  .nav .bar{padding:6px 6px 6px 12px;gap:6px}
+  .logo{gap:6px}.logo svg{width:24px;height:24px}
+  .logo span{font-size:.7rem}
+  .links a.go{font-size:.74rem;padding:7px 10px}
+  .tb{gap:5px}.lang button{padding:5px 7px}
+  .clock{padding:6px 8px;font-size:.7rem}
+  .brand-big{font-size:1.9rem;gap:10px}
+}
+/* gorizontal (yotiq) telefon va past ekranlar */
+@media (max-height:480px) and (orientation:landscape){
+  section{padding-block:40px}
+  .hero{padding-block:24px 24px}
+  .nav{position:static}
+}
+/* katta ekranlar: kontent va yozuvlar kattalashadi */
+@media (min-width:1500px){
+  html{font-size:112.5%}
+  .wrap{max-width:1360px}
+}
+@media (min-width:1900px){
+  html{font-size:125%}
+  .wrap{max-width:1560px}
+}
+@media (min-width:2400px){
+  html{font-size:150%}
+  .wrap{max-width:1900px}
+}
+</style>
+<style>
+/* ===== Lokatsiya kartasi ===== */
+.mapcard{background:var(--surface);color:var(--ink);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.mapcard h3{font-size:1.25rem}
+.mapbox{border-radius:20px;overflow:hidden;background:var(--bg);border:1px solid var(--line);aspect-ratio:4/3;min-height:240px}
+.mapbox iframe{display:block;width:100%;height:100%;border:0}
+.mapbtns{display:flex;gap:10px;flex-wrap:wrap}
+.mapbtns .btn{padding:12px 20px;font-size:.95rem;flex:1 1 auto;justify-content:center;text-align:center}
+.mapbtns .btn.ghost{color:var(--ink)}
+@media (max-width:520px){.mapcard{padding:16px;border-radius:24px}.mapbox{aspect-ratio:1/1}}
+</style>
+<div class="topbar"><div class="wrap"><div class="tb">
+  <div class="lang" role="group" aria-label="Til">
+    <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+    <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="clock"><span class="dt"></span><span class="tm"></span></div>
+</div></div></div>
+<div class="nav">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="Kamalak Ko'zmunchoq">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--d-blue)"/><circle cx="13" cy="13" r="9" fill="var(--d-yellow)"/><circle cx="13" cy="13" r="6" fill="var(--d-red)"/><circle cx="13" cy="13" r="3" fill="var(--bg)"/></svg>
+        <span>Kamalak Ko'zmunchoq</span>
+      </a>
+      <nav class="links" aria-label="Bo'limlar">
+        <a href="#biz">Biz haqimizda</a>
+        <a href="#guruhlar">Guruhlar</a>
+        <a href="#kun">Kun tartibi</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero"><div class="bg" aria-hidden="true" style="--o:-0s"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><path d="M-190 860 A420 420 0 0 1 650 860" fill="none" stroke="var(--d-red)" stroke-opacity="0.4" stroke-width="30"/><path d="M-160 860 A390 390 0 0 1 620 860" fill="none" stroke="var(--d-orange)" stroke-opacity="0.4" stroke-width="30"/><path d="M-130 860 A360 360 0 0 1 590 860" fill="none" stroke="var(--d-yellow)" stroke-opacity="0.4" stroke-width="30"/><path d="M-100 860 A330 330 0 0 1 560 860" fill="none" stroke="var(--d-green)" stroke-opacity="0.4" stroke-width="30"/><path d="M-70 860 A300 300 0 0 1 530 860" fill="none" stroke="var(--d-blue)" stroke-opacity="0.4" stroke-width="30"/><path d="M-40 860 A270 270 0 0 1 500 860" fill="none" stroke="var(--d-violet)" stroke-opacity="0.4" stroke-width="30"/><g transform="translate(930 300) rotate(0) scale(1.1)"><g class="bg-pulse" style="animation-duration:9s;animation-delay:-0s"><circle r="210" fill="var(--d-blue)" fill-opacity=".30"/><circle r="160" fill="var(--d-yellow)" fill-opacity=".45"/><circle r="110" fill="var(--d-red)" fill-opacity=".40"/><circle r="52" fill="var(--bg)"/></g></g><g transform="translate(60 90) rotate(0) scale(1.3)"><g class="bg-drift" style="animation-duration:40s;animation-delay:-0s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(560 40) rotate(0) scale(0.9)"><g class="bg-drift" style="animation-duration:55s;animation-delay:-18s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(820 560) rotate(0) scale(1.1)"><g class="bg-drift" style="animation-duration:48s;animation-delay:-30s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(470 300) rotate(0) scale(1.4)"><g class="bg-twinkle" style="animation-duration:5s;animation-delay:-1s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(1080 110) rotate(0) scale(1.2)"><g class="bg-twinkle" style="animation-duration:6s;animation-delay:-2s"><g fill="var(--d-orange)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(700 690) rotate(0) scale(1)"><g class="bg-twinkle" style="animation-duration:4s;animation-delay:-3s"><g fill="var(--d-violet)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(160 520) rotate(0) scale(1.1)"><g class="bg-twinkle" style="animation-duration:5s;animation-delay:-4s"><g fill="var(--d-blue)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(1130 640) rotate(0) scale(1.3)"><g class="bg-twinkle" style="animation-duration:6s;animation-delay:-5s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g></svg><div class="word k">KAMALAK</div></div>
+  <div class="wrap">
+    <div>
+      <div class="brand-big"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--d-blue)"/><circle cx="13" cy="13" r="9" fill="var(--d-yellow)"/><circle cx="13" cy="13" r="6" fill="var(--d-red)"/><circle cx="13" cy="13" r="3" fill="var(--bg)"/></svg><span>Kamalak Ko'zmunchoq</span></div>
+      <span class="pill"><i></i>Xususiy maktabgacha ta'lim tashkiloti</span>
+      <h1 id="h1">Bolalik <em>ranglarga</em> to'la bo'lsin</h1>
+      <p class="lead">Kamalak Ko'zmunchoq bog'chasida har bir bola e'tibor, o'yin va mehr orqali o'sadi. Ota-onalar esa bolasi ishonchli qo'lda ekanini biladi.</p>
+      <div class="cta">
+        <a class="btn" href="#aloqa">Manzilni ko'rish</a>
+        <a class="btn ghost" href="#guruhlar">Guruhlarni ko'rish</a>
+      </div>
+      <div class="facts"><span>2–6 yosh</span><span>4 ta yosh guruhi</span><span>Kunlik 3 mahal ovqat</span></div>
+    </div>
+    <div class="arcwrap"><svg class="arc" id="arc" viewBox="0 0 400 230" role="img" aria-label="Munchoqlardan yig'ilgan kamalak"></svg></div>
+  </div>
+</section>
+
+<section id="biz"><div class="bg" aria-hidden="true" style="--o:-4s"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(120 520) rotate(0) scale(1.6)"><g class="bg-rise" style="animation-duration:9s;animation-delay:-0s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-red)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-red)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(330 640) rotate(0) scale(1.2)"><g class="bg-rise" style="animation-duration:11s;animation-delay:-3s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-yellow)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-yellow)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(560 560) rotate(0) scale(1.4)"><g class="bg-rise" style="animation-duration:10s;animation-delay:-5s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-blue)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-blue)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(800 650) rotate(0) scale(1.7)"><g class="bg-rise" style="animation-duration:12s;animation-delay:-2s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-green)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-green)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(1010 540) rotate(0) scale(1.3)"><g class="bg-rise" style="animation-duration:9s;animation-delay:-6s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-violet)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-violet)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(1130 700) rotate(0) scale(1)"><g class="bg-rise" style="animation-duration:8s;animation-delay:-1s"><ellipse cx="0" cy="0" rx="34" ry="42" fill="var(--d-orange)" fill-opacity=".55"/><ellipse cx="-11" cy="-16" rx="8" ry="13" fill="#fff" fill-opacity=".45"/><path d="M0 42 l-6 10 h12z" fill="var(--d-orange)" fill-opacity=".55"/><path d="M0 52 q-9 30 0 58 t0 58" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2"/></g></g><g transform="translate(250 190) rotate(0) scale(1.4)"><g class="bg-rise" style="animation-duration:7s;animation-delay:-1s"><path d="M0 14 C-34 -8 -20 -34 0 -16 C20 -34 34 -8 0 14z" fill="var(--d-red)" fill-opacity=".5"/></g></g><g transform="translate(720 150) rotate(0) scale(1)"><g class="bg-rise" style="animation-duration:8s;animation-delay:-4s"><path d="M0 14 C-34 -8 -20 -34 0 -16 C20 -34 34 -8 0 14z" fill="var(--d-orange)" fill-opacity=".5"/></g></g><g transform="translate(1040 220) rotate(0) scale(1.2)"><g class="bg-rise" style="animation-duration:9s;animation-delay:-2s"><path d="M0 14 C-34 -8 -20 -34 0 -16 C20 -34 34 -8 0 14z" fill="var(--d-violet)" fill-opacity=".5"/></g></g><g transform="translate(430 70) rotate(0) scale(0.9)"><g class="bg-drift" style="animation-duration:45s;animation-delay:-10s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(900 40) rotate(0) scale(1)"><g class="bg-drift" style="animation-duration:52s;animation-delay:-25s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g></svg><div class="word z">KO'ZMUNCHOQ</div></div>
+  <div class="wrap">
+    <span class="kicker">Biz haqimizda</span>
+    <h2 class="title">Bola uchun qulay, ota-ona uchun xotirjam muhit</h2>
+    <div class="bento">
+      <article class="tile t-red s3">
+        <div class="ic" style="background:var(--d-red)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.1 1.7-2 3.4-3.1 5.4-3.1 3.600 0 5.700 3.700 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg></div>
+        <div><h3>Mehr va e'tibor</h3><p>Har bir bolani ismi bilan taniymiz, uning qiziqishi va odatlarini hisobga olamiz.</p></div>
+      </article>
+      <article class="tile t-yellow s3">
+        <div class="ic" style="background:var(--d-orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/></svg></div>
+        <div><h3>O'yin orqali ta'lim</h3><p>Harflar, sonlar va tabiat bilan tanishuv mashg'ulotlar va o'yinlar shaklida o'tadi.</p></div>
+      </article>
+      <article class="tile t-green s2">
+        <div class="ic" style="background:var(--d-green)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 9 4 15c0 1.500.400 2.800 1 3.800C6.500 15 9.500 12.500 14 11c-3.500 2.200-6 5-7.300 9.200C8 20.700 9.500 21 11 21c6 0 9-5.500 9-18z"/></svg></div>
+        <div><h3>Sog'lom ovqat</h3><p>Ovqat rejasi yoshga mos tuziladi, allergiyalar hisobga olinadi.</p></div>
+      </article>
+      <article class="tile t-blue s2">
+        <div class="ic" style="background:var(--d-blue)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.500v6c0 4.800 3.300 8.800 8 10.500 4.700-1.700 8-5.700 8-10.500v-6z"/></svg></div>
+        <div><h3>Xavfsiz muhit</h3><p>Tarbiyachilar doimo bolalar yonida, hovli va xonalar nazoratda.</p></div>
+      </article>
+      <article class="tile t-violet s2">
+        <div class="ic" style="background:var(--d-violet)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+        <div><h3>Ochiq muloqot</h3><p>Ota-onalar bolasining kuni va rivoji haqida muntazam xabar oladi.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="guruhlar"><div class="bg" aria-hidden="true" style="--o:-8s"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(150 200) rotate(-12) scale(1)"><g class="bg-bob" style="animation-duration:7s;animation-delay:-0s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-red)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">A</text></g></g><g transform="translate(300 330) rotate(8) scale(1)"><g class="bg-bob" style="animation-duration:8s;animation-delay:-2s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-yellow)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">B</text></g></g><g transform="translate(120 520) rotate(-6) scale(1)"><g class="bg-bob" style="animation-duration:9s;animation-delay:-4s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-blue)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">C</text></g></g><g transform="translate(980 190) rotate(10) scale(1)"><g class="bg-bob" style="animation-duration:8s;animation-delay:-1s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-green)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">1</text></g></g><g transform="translate(1100 360) rotate(-9) scale(1)"><g class="bg-bob" style="animation-duration:7s;animation-delay:-3s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-violet)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">2</text></g></g><g transform="translate(930 520) rotate(6) scale(1)"><g class="bg-bob" style="animation-duration:9s;animation-delay:-5s"><rect x="-45" y="-45" width="90" height="90" rx="18" fill="var(--d-orange)" fill-opacity=".38"/><text x="0" y="19" text-anchor="middle" font-family="Unbounded,Arial Rounded MT Bold,sans-serif" font-weight="600" font-size="54" fill="var(--ink)" fill-opacity=".32">3</text></g></g><g transform="translate(600 130) rotate(-18) scale(1)"><g class="bg-bob" style="animation-duration:8s;animation-delay:-0s"><rect x="-70" y="-11" width="120" height="22" rx="3" fill="var(--d-blue)" fill-opacity=".5"/><polygon points="50,-11 50,11 82,0" fill="#f3d9b1" fill-opacity=".8"/><polygon points="70,-4 70,4 82,0" fill="var(--ink)" fill-opacity=".55"/><rect x="-70" y="-11" width="16" height="22" rx="3" fill="var(--d-red)" fill-opacity=".5"/></g></g><g transform="translate(560 690) rotate(14) scale(1)"><g class="bg-bob" style="animation-duration:9s;animation-delay:-3s"><rect x="-70" y="-11" width="120" height="22" rx="3" fill="var(--d-orange)" fill-opacity=".5"/><polygon points="50,-11 50,11 82,0" fill="#f3d9b1" fill-opacity=".8"/><polygon points="70,-4 70,4 82,0" fill="var(--ink)" fill-opacity=".55"/><rect x="-70" y="-11" width="16" height="22" rx="3" fill="var(--d-red)" fill-opacity=".5"/></g></g><g transform="translate(760 740) rotate(-8) scale(1)"><g class="bg-bob" style="animation-duration:7s;animation-delay:-5s"><rect x="-70" y="-11" width="120" height="22" rx="3" fill="var(--d-green)" fill-opacity=".5"/><polygon points="50,-11 50,11 82,0" fill="#f3d9b1" fill-opacity=".8"/><polygon points="70,-4 70,4 82,0" fill="var(--ink)" fill-opacity=".55"/><rect x="-70" y="-11" width="16" height="22" rx="3" fill="var(--d-red)" fill-opacity=".5"/></g></g><g transform="translate(470 480) rotate(0) scale(1.3)"><g class="bg-twinkle" style="animation-duration:5s;animation-delay:-1s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(780 330) rotate(0) scale(1)"><g class="bg-twinkle" style="animation-duration:6s;animation-delay:-2s"><g fill="var(--d-red)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(1120 640) rotate(0) scale(1.2)"><g class="bg-twinkle" style="animation-duration:4s;animation-delay:-3s"><g fill="var(--d-violet)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g></svg><div class="word k">KAMALAK</div></div>
+  <div class="wrap">
+    <span class="kicker">Guruhlar</span>
+    <h2 class="title">Har bir yoshga o'z dasturi</h2>
+    <div class="groups">
+      <article class="grp t-yellow"><div class="num">2–3<small>yosh</small></div><h3>Kichkintoylar</h3><p>Bog'chaga moslashish, nutq rivoji, sensor o'yinlar va birinchi ijodiy mashg'ulotlar.</p></article>
+      <article class="grp t-green"><div class="num">3–4<small>yosh</small></div><h3>Quvnoqlar</h3><p>Rasm chizish, qo'shiq, oddiy hisob va o'z-o'ziga xizmat ko'nikmalari.</p></article>
+      <article class="grp t-blue"><div class="num">4–5<small>yosh</small></div><h3>Izlanuvchilar</h3><p>Harflar bilan tanishish, tabiat kuzatuvlari, jamoaviy o'yinlar va ijodkorlik.</p></article>
+      <article class="grp t-violet"><div class="num">5–6<small>yosh</small></div><h3>Maktabga tayyorlov</h3><p>O'qish va yozishga tayyorgarlik, mantiqiy fikrlash, diqqat va mustaqillik.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="kun"><div class="bg" aria-hidden="true" style="--o:-12s"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(190 170) rotate(0) scale(1.3)"><g class="bg-spin" style="animation-duration:70s;animation-delay:-0s"><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(0)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(30)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(60)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(90)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(120)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(150)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(180)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(210)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(240)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(270)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(300)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(330)" fill="var(--d-yellow)" fill-opacity=".7"/></g><circle r="64" fill="var(--d-yellow)" fill-opacity=".75"/><circle r="64" fill="none" stroke="var(--d-orange)" stroke-opacity=".5" stroke-width="4"/></g><g transform="translate(1010 170) rotate(0) scale(1.2)"><g class="bg-pulse" style="animation-duration:8s;animation-delay:-0s"><path d="M0-60 A60 60 0 1 0 60 0 A46 46 0 1 1 0-60z" fill="var(--d-violet)" fill-opacity=".45"/></g></g><g transform="translate(420 90) rotate(0) scale(1.2)"><g class="bg-drift" style="animation-duration:50s;animation-delay:-5s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(760 280) rotate(0) scale(1)"><g class="bg-drift" style="animation-duration:42s;animation-delay:-20s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(80 540) rotate(0) scale(1.1)"><g class="bg-drift" style="animation-duration:58s;animation-delay:-12s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(1100 360) rotate(0) scale(1)"><g class="bg-twinkle" style="animation-duration:5s;animation-delay:-1s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(900 60) rotate(0) scale(1.2)"><g class="bg-twinkle" style="animation-duration:6s;animation-delay:-2s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(1140 520) rotate(0) scale(0.9)"><g class="bg-twinkle" style="animation-duration:4s;animation-delay:-3s"><g fill="var(--d-violet)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><g transform="translate(640 520) rotate(0) scale(1)"><g class="bg-twinkle" style="animation-duration:5s;animation-delay:-4s"><g fill="var(--d-orange)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g><path d="M0 800 V690 Q300 620 600 700 T1200 660 V800z" fill="var(--t-green)" fill-opacity=".7"/></svg><div class="word z">KO'ZMUNCHOQ</div></div>
+  <div class="wrap tl">
+    <div>
+      <span class="kicker">Kun tartibi</span>
+      <h2 class="title">Bir kun bog'chada</h2>
+      <p class="lead">O'yin, mashg'ulot, ovqat va dam olish muvozanatda. Jadval namunaviy, aniq vaqtlar guruhga qarab farq qiladi.</p>
+      <div class="why">
+        <span><i style="background:var(--d-red)"></i>Kichik guruhlar</span>
+        <span><i style="background:var(--d-orange)"></i>Mehribon tarbiyachilar</span>
+        <span><i style="background:var(--d-green)"></i>Toza xonalar</span>
+        <span><i style="background:var(--d-violet)"></i>Maktabga tayyorlov</span>
+      </div>
+    </div>
+    <div>
+      <ol class="line">
+        <li><i style="background:var(--d-red)"></i><time>08:00</time><span>Bolalarni qabul qilish, erkin o'yin</span></li>
+        <li><i style="background:var(--d-orange)"></i><time>09:00</time><span>Nonushta</span></li>
+        <li><i style="background:var(--d-yellow)"></i><time>09:30</time><span>Mashg'ulotlar: nutq, hisob, ijod</span></li>
+        <li><i style="background:var(--d-green)"></i><time>11:00</time><span>Sayr va toza havoda o'yinlar</span></li>
+        <li><i style="background:var(--d-blue)"></i><time>12:30</time><span>Tushlik</span></li>
+        <li><i style="background:var(--d-violet)"></i><time>13:30</time><span>Kunduzgi uyqu</span></li>
+        <li><i style="background:var(--d-red)"></i><time>15:30</time><span>Yengil tamaddi va ijodiy soat</span></li>
+        <li><i style="background:var(--d-orange)"></i><time>17:00</time><span>Ota-onalar kelishi, uyga qaytish</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="aloqa"><div class="bg" aria-hidden="true" style="--o:-2s"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><path d="M0 800 V610 Q260 500 520 600 T1200 560 V800z" fill="var(--t-green)" fill-opacity=".75"/><path d="M0 800 V700 Q320 630 640 720 T1200 690 V800z" fill="var(--d-green)" fill-opacity=".25"/><g transform="translate(250 170) rotate(0) scale(1.5)"><g class="bg-sway" style="animation-duration:7s;animation-delay:-0s"><polygon points="0,-62 42,0 0,84 -42,0" fill="var(--d-red)" fill-opacity=".5"/><path d="M0-62V84M-42 0H42" stroke="var(--surface)" stroke-width="3" stroke-opacity=".8"/><path d="M0 84 q-18 26 0 50 t0 50 t0 50" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2.5"/><path d="M-10 118 l10 -8 l10 8 l-10 8z M-10 168 l10 -8 l10 8 l-10 8z" fill="var(--d-blue)" fill-opacity=".5"/></g></g><g transform="translate(930 130) rotate(0) scale(1.2)"><g class="bg-sway" style="animation-duration:7s;animation-delay:-3s"><polygon points="0,-62 42,0 0,84 -42,0" fill="var(--d-blue)" fill-opacity=".5"/><path d="M0-62V84M-42 0H42" stroke="var(--surface)" stroke-width="3" stroke-opacity=".8"/><path d="M0 84 q-18 26 0 50 t0 50 t0 50" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="2.5"/><path d="M-10 118 l10 -8 l10 8 l-10 8z M-10 168 l10 -8 l10 8 l-10 8z" fill="var(--d-blue)" fill-opacity=".5"/></g></g><g transform="translate(620 90) rotate(-8) scale(1)"><g class="bg-bob" style="animation-duration:6s;animation-delay:-1s"><polygon points="-60,0 60,-26 26,6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><polygon points="-60,0 26,6 -8,30" fill="var(--t-blue)"/></g></g><g transform="translate(110 620) rotate(0) scale(1.3)"><g class="bg-sway" style="animation-duration:6s;animation-delay:-0s"><path d="M0 0 V120" stroke="var(--d-green)" stroke-opacity=".6" stroke-width="5" fill="none"/><path d="M0 80 q26 -22 40 -4 q-24 16 -40 4z" fill="var(--d-green)" fill-opacity=".5"/><circle cx="0" cy="-22" r="14" fill="var(--d-red)" fill-opacity=".6"/><circle cx="20.9" cy="-6.8" r="14" fill="var(--d-red)" fill-opacity=".6"/><circle cx="12.9" cy="17.8" r="14" fill="var(--d-red)" fill-opacity=".6"/><circle cx="-12.9" cy="17.8" r="14" fill="var(--d-red)" fill-opacity=".6"/><circle cx="-20.9" cy="-6.8" r="14" fill="var(--d-red)" fill-opacity=".6"/><circle r="11" fill="var(--d-yellow)" fill-opacity=".85"/></g></g><g transform="translate(330 650) rotate(0) scale(1)"><g class="bg-sway" style="animation-duration:8s;animation-delay:-2s"><path d="M0 0 V120" stroke="var(--d-green)" stroke-opacity=".6" stroke-width="5" fill="none"/><path d="M0 80 q26 -22 40 -4 q-24 16 -40 4z" fill="var(--d-green)" fill-opacity=".5"/><circle cx="0" cy="-22" r="14" fill="var(--d-orange)" fill-opacity=".6"/><circle cx="20.9" cy="-6.8" r="14" fill="var(--d-orange)" fill-opacity=".6"/><circle cx="12.9" cy="17.8" r="14" fill="var(--d-orange)" fill-opacity=".6"/><circle cx="-12.9" cy="17.8" r="14" fill="var(--d-orange)" fill-opacity=".6"/><circle cx="-20.9" cy="-6.8" r="14" fill="var(--d-orange)" fill-opacity=".6"/><circle r="11" fill="var(--d-yellow)" fill-opacity=".85"/></g></g><g transform="translate(880 640) rotate(0) scale(1.2)"><g class="bg-sway" style="animation-duration:7s;animation-delay:-1s"><path d="M0 0 V120" stroke="var(--d-green)" stroke-opacity=".6" stroke-width="5" fill="none"/><path d="M0 80 q26 -22 40 -4 q-24 16 -40 4z" fill="var(--d-green)" fill-opacity=".5"/><circle cx="0" cy="-22" r="14" fill="var(--d-violet)" fill-opacity=".6"/><circle cx="20.9" cy="-6.8" r="14" fill="var(--d-violet)" fill-opacity=".6"/><circle cx="12.9" cy="17.8" r="14" fill="var(--d-violet)" fill-opacity=".6"/><circle cx="-12.9" cy="17.8" r="14" fill="var(--d-violet)" fill-opacity=".6"/><circle cx="-20.9" cy="-6.8" r="14" fill="var(--d-violet)" fill-opacity=".6"/><circle r="11" fill="var(--d-yellow)" fill-opacity=".85"/></g></g><g transform="translate(1090 610) rotate(0) scale(1.4)"><g class="bg-sway" style="animation-duration:6s;animation-delay:-3s"><path d="M0 0 V120" stroke="var(--d-green)" stroke-opacity=".6" stroke-width="5" fill="none"/><path d="M0 80 q26 -22 40 -4 q-24 16 -40 4z" fill="var(--d-green)" fill-opacity=".5"/><circle cx="0" cy="-22" r="14" fill="var(--d-yellow)" fill-opacity=".6"/><circle cx="20.9" cy="-6.8" r="14" fill="var(--d-yellow)" fill-opacity=".6"/><circle cx="12.9" cy="17.8" r="14" fill="var(--d-yellow)" fill-opacity=".6"/><circle cx="-12.9" cy="17.8" r="14" fill="var(--d-yellow)" fill-opacity=".6"/><circle cx="-20.9" cy="-6.8" r="14" fill="var(--d-yellow)" fill-opacity=".6"/><circle r="11" fill="var(--d-yellow)" fill-opacity=".85"/></g></g><g transform="translate(1080 330) rotate(0) scale(0.7)"><g class="bg-spin" style="animation-duration:70s;animation-delay:-0s"><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(0)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(30)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(60)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(90)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(120)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(150)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(180)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(210)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(240)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(270)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(300)" fill="var(--d-yellow)" fill-opacity=".7"/><rect x="-5" y="-118" width="10" height="34" rx="5" transform="rotate(330)" fill="var(--d-yellow)" fill-opacity=".7"/></g><circle r="64" fill="var(--d-yellow)" fill-opacity=".75"/><circle r="64" fill="none" stroke="var(--d-orange)" stroke-opacity=".5" stroke-width="4"/></g><g transform="translate(500 260) rotate(0) scale(1)"><g class="bg-drift" style="animation-duration:50s;animation-delay:-8s"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><circle cx="40" cy="44" r="28"/><circle cx="78" cy="30" r="34"/><circle cx="116" cy="44" r="26"/><rect x="14" y="44" width="128" height="30" rx="15"/></g><rect x="16" y="46" width="124" height="26" rx="13" fill="var(--surface)"/></g></g><g transform="translate(720 340) rotate(0) scale(1.1)"><g class="bg-twinkle" style="animation-duration:6s;animation-delay:-2s"><g fill="var(--d-yellow)"><polygon points="0,-12 3.5,-3.5 12,-3.5 5.2,2.2 7.6,11 0,6 -7.6,11 -5.2,2.2 -12,-3.5 -3.5,-3.5"/></g></g></g></svg><div class="word k">KAMALAK</div></div>
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <span class="kicker">Aloqa</span>
+        <h2>Bizni toping</h2>
+        <div class="info">
+          <div><b>Manzil</b><span>Qashqadaryo viloyati, Muborak tumani, Qarliq qishlog'i, Bo'ston MFY. Mo'ljal: Ozoda to'yxonasi</span></div>
+          <div><b>Telefon</b><span><a href="tel:+998912155465" style="text-decoration:none">+998 91 215 54 65</a></span></div>
+          <div><b>Ish vaqti</b><span>Dushanba–Juma, 08:00–18:00</span></div>
+          <div><b>Telegram</b><span>@kamalak_kozmunchoq</span></div>
+        </div>
+      </div>
+      <div class="mapcard">
+        <h3>Bizning lokatsiya</h3>
+        <div class="mapbox"><iframe src="https://www.google.com/maps?q=39.087509,65.334806&amp;z=16&amp;output=embed" title="Xarita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <div class="mapbtns">
+          <a class="btn" href="https://maps.app.goo.gl/zjEDK2Y5zyZHKH5S9" target="_blank" rel="noopener">Google Maps'da ochish</a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=39.087509,65.334806" target="_blank" rel="noopener">Yo'nalish olish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fbrand"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--d-blue)"/><circle cx="13" cy="13" r="9" fill="var(--d-yellow)"/><circle cx="13" cy="13" r="6" fill="var(--d-red)"/><circle cx="13" cy="13" r="3" fill="var(--bg)"/></svg><span>Kamalak Ko'zmunchoq</span></div>
+  <div class="wrap"><span>© 2026 Kamalak Ko'zmunchoq</span><span>Xususiy maktabgacha ta'lim tashkiloti</span></div>
+</footer>
+
+<script>
+(function(){
+  // munchoqlardan kamalak yoyi
+  var svg=document.getElementById('arc'),ns='http://www.w3.org/2000/svg';
+  var cols=['--d-red','--d-orange','--d-yellow','--d-green','--d-blue','--d-violet'];
+  var cx=200,cy=215,idx=0;
+  function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  cols.forEach(function(c,i){
+    var r=190-i*27,n=Math.round(r/10);
+    for(var k=0;k<=n;k++){
+      var a=Math.PI*(1-k/n),x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);
+      var g=mk('g',{'class':'bead'});
+      g.style.animationDelay=(-(idx++)*0.13).toFixed(2)+'s';
+      g.appendChild(mk('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:'10.5',fill:'var('+c+')'}));
+      g.appendChild(mk('circle',{cx:(x-3.3).toFixed(1),cy:(y-3.3).toFixed(1),r:'2.8',fill:'#fff',opacity:'.55'}));
+      svg.appendChild(g);
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sel='.hero .wrap > div, .kicker, .title, .tile, .grp, .tl .lead, .why span, .line li, .panel > div, .panel > form, footer .wrap';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var W=window.innerWidth<520?40:80;
+    function dir(el){
+      // chapdan (-1) yoki o'ngdan (+1)
+      var p=el.parentNode;
+      if(el.matches('.hero .wrap > div'))return el===p.children[0]?-1:1;
+      if(el.matches('.tl > div'))return el===p.children[0]?-1:1;
+      if(el.matches('.panel > div, .panel > form'))return el===p.children[0]?-1:1;
+      if(el.matches('.tile, .grp, .line li, .why span')){
+        var sibs=[].slice.call(p.children);
+        return sibs.indexOf(el)%2===0?-1:1;
+      }
+      return -1; // sarlavhalar va matnlar chapdan
+    }
+    els.forEach(function(el){
+      el.classList.add('reveal');
+      el.style.setProperty('--x',(dir(el)*W)+'px');
+      var sibs=[].slice.call(el.parentNode.children);
+      var i=sibs.indexOf(el);
+      if(i>0&&el.matches('.tile, .grp, .line li, .why span'))el.style.setProperty('--d',(Math.min(i,6)*0.09).toFixed(2)+'s');
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  // menyuda joriy bo'limni belgilash
+  var links={};[].forEach.call(document.querySelectorAll('.links a'),function(a){links[a.getAttribute('href')]=a});
+  var secs=['biz','guruhlar','kun','aloqa'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(x){
+        if(x.isIntersecting){
+          for(var k in links)links[k].classList.remove('active');
+          var a=links['#'+x.target.id];if(a&&!a.classList.contains('go'))a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(s){so.observe(s)});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var D={"Manzilni ko'rish": ["Показать адрес", "View location"], "Bizni toping": ["Найдите нас", "Find us"], "Bizning lokatsiya": ["Наше местоположение", "Our location"], "Google Maps'da ochish": ["Открыть в Google Maps", "Open in Google Maps"], "Yo'nalish olish": ["Построить маршрут", "Get directions"], "Xarita": ["Карта", "Map"],"Xususiy maktabgacha ta'lim tashkiloti": ["Частное дошкольное образовательное учреждение", "Private preschool"], "Qabulga yozilish": ["Запись на приём", "Enrolment"], "Guruhlarni ko'rish": ["Смотреть группы", "View groups"], "Kamalak Ko'zmunchoq bog'chasida har bir bola e'tibor, o'yin va mehr orqali o'sadi. Ota-onalar esa bolasi ishonchli qo'lda ekanini biladi.": ["В детском саду «Камалак Кўзмунчок» каждый ребёнок растёт через внимание, игру и любовь. А родители знают, что их малыш в надёжных руках.", "At Kamalak Ko’zmunchoq kindergarten, every child grows through attention, play and love. Parents know their child is in safe hands."], "2–6 yosh": ["2–6 лет", "Ages 2–6"], "4 ta yosh guruhi": ["4 возрастные группы", "4 age groups"], "Kunlik 3 mahal ovqat": ["3-разовое питание", "3 meals a day"], "Biz haqimizda": ["О нас", "About us"], "Bola uchun qulay, ota-ona uchun xotirjam muhit": ["Комфортная среда для ребёнка и спокойствие для родителей", "A comfortable place for kids, peace of mind for parents"], "Mehr va e'tibor": ["Забота и внимание", "Care and attention"], "Har bir bolani ismi bilan taniymiz, uning qiziqishi va odatlarini hisobga olamiz.": ["Мы знаем каждого ребёнка по имени и учитываем его интересы и привычки.", "We know every child by name and take their interests and habits into account."], "O'yin orqali ta'lim": ["Обучение через игру", "Learning through play"], "Harflar, sonlar va tabiat bilan tanishuv mashg'ulotlar va o'yinlar shaklida o'tadi.": ["Знакомство с буквами, цифрами и природой проходит в форме занятий и игр.", "Letters, numbers and nature are explored through activities and games."], "Sog'lom ovqat": ["Здоровое питание", "Healthy food"], "Ovqat rejasi yoshga mos tuziladi, allergiyalar hisobga olinadi.": ["Меню составляется с учётом возраста, аллергии учитываются.", "Menus are planned for each age group, and allergies are taken into account."], "Xavfsiz muhit": ["Безопасная среда", "Safe environment"], "Tarbiyachilar doimo bolalar yonida, hovli va xonalar nazoratda.": ["Воспитатели всегда рядом с детьми, двор и помещения под присмотром.", "Teachers are always with the children, and the yard and rooms are supervised."], "Ochiq muloqot": ["Открытое общение", "Open communication"], "Ota-onalar bolasining kuni va rivoji haqida muntazam xabar oladi.": ["Родители регулярно получают новости о дне и развитии ребёнка.", "Parents regularly receive updates about their child’s day and progress."], "Guruhlar": ["Группы", "Groups"], "Har bir yoshga o'z dasturi": ["Своя программа для каждого возраста", "A programme for every age"], "Kichkintoylar": ["Малыши", "Little Ones"], "Bog'chaga moslashish, nutq rivoji, sensor o'yinlar va birinchi ijodiy mashg'ulotlar.": ["Адаптация к детскому саду, развитие речи, сенсорные игры и первые творческие занятия.", "Settling into kindergarten, speech development, sensory play and first creative activities."], "Quvnoqlar": ["Весельчаки", "Cheerful Ones"], "Rasm chizish, qo'shiq, oddiy hisob va o'z-o'ziga xizmat ko'nikmalari.": ["Рисование, песни, простой счёт и навыки самообслуживания.", "Drawing, singing, simple counting and self-care skills."], "Izlanuvchilar": ["Исследователи", "Explorers"], "Harflar bilan tanishish, tabiat kuzatuvlari, jamoaviy o'yinlar va ijodkorlik.": ["Знакомство с буквами, наблюдения за природой, командные игры и творчество.", "Getting to know letters, nature observation, team games and creativity."], "Maktabga tayyorlov": ["Подготовка к школе", "School Preparation"], "O'qish va yozishga tayyorgarlik, mantiqiy fikrlash, diqqat va mustaqillik.": ["Подготовка к чтению и письму, логическое мышление, внимание и самостоятельность.", "Reading and writing readiness, logical thinking, focus and independence."], "Kun tartibi": ["Распорядок дня", "Daily routine"], "Bir kun bog'chada": ["Один день в детском саду", "A day at kindergarten"], "O'yin, mashg'ulot, ovqat va dam olish muvozanatda. Jadval namunaviy, aniq vaqtlar guruhga qarab farq qiladi.": ["Игры, занятия, питание и отдых в балансе. Расписание примерное, точное время зависит от группы.", "Play, activities, meals and rest are balanced. The schedule is an example; exact times vary by group."], "Kichik guruhlar": ["Малые группы", "Small groups"], "Mehribon tarbiyachilar": ["Добрые воспитатели", "Caring teachers"], "Toza xonalar": ["Чистые комнаты", "Clean rooms"], "Bolalarni qabul qilish, erkin o'yin": ["Приём детей, свободная игра", "Drop-off and free play"], "Nonushta": ["Завтрак", "Breakfast"], "Mashg'ulotlar: nutq, hisob, ijod": ["Занятия: речь, счёт, творчество", "Activities: speech, counting, creativity"], "Sayr va toza havoda o'yinlar": ["Прогулка и игры на свежем воздухе", "Walk and outdoor games"], "Tushlik": ["Обед", "Lunch"], "Kunduzgi uyqu": ["Дневной сон", "Nap time"], "Yengil tamaddi va ijodiy soat": ["Полдник и творческий час", "Light snack and creative hour"], "Ota-onalar kelishi, uyga qaytish": ["Приход родителей, возвращение домой", "Parents arrive, going home"], "Aloqa": ["Контакты", "Contact"], "Bolangiz uchun joy band qiling": ["Забронируйте место для вашего ребёнка", "Reserve a place for your child"], "Manzil": ["Адрес", "Address"], "Qashqadaryo viloyati, Muborak tumani, Qarliq qishlog'i, Bo'ston MFY. Mo'ljal: Ozoda to'yxonasi": ["Кашкадарьинская область, Мубарекский район, кишлак Карлик, МФЙ Бустон. Ориентир: свадебный зал «Озода»", "Qashqadaryo Region, Muborak District, Qarliq village, Bo’ston neighbourhood (MFY). Landmark: Ozoda wedding hall"], "Telefon": ["Телефон", "Phone"], "Ish vaqti": ["Часы работы", "Opening hours"], "Dushanba–Juma, 08:00–18:00": ["Понедельник–пятница, 08:00–18:00", "Monday–Friday, 08:00–18:00"], "Ota-ona ismi": ["Имя родителя", "Parent’s name"], "Ismingiz": ["Ваше имя", "Your name"], "Telefon raqami": ["Номер телефона", "Phone number"], "Bola yoshi": ["Возраст ребёнка", "Child’s age"], "2–3 yosh": ["2–3 года", "2–3 years"], "3–4 yosh": ["3–4 года", "3–4 years"], "4–5 yosh": ["4–5 лет", "4–5 years"], "5–6 yosh": ["5–6 лет", "5–6 years"], "Arizani tayyorlash": ["Подготовить заявку", "Prepare application"], "Bo'limlar": ["Разделы", "Sections"], "Munchoqlardan yig'ilgan kamalak": ["Радуга из бусин", "A rainbow made of beads"], "Til": ["Язык", "Language"]};
+  var H1={"uz": "Bolalik <em>ranglarga</em> to'la bo'lsin", "ru": "Пусть детство будет полно <em>красок</em>", "en": "Let childhood be full of <em>colour</em>"};
+  var MSG={
+    err:{uz:"Ismingiz va telefon raqamingizni kiriting.",ru:"Введите ваше имя и номер телефона.",en:"Please enter your name and phone number."},
+    ok:{uz:"Rahmat, {n}! Ariza yuborilmaydi, iltimos, ko'rsatilgan telefon raqami orqali biz bilan bog'laning.",
+        ru:"Спасибо, {n}! Заявка не отправляется, пожалуйста, свяжитесь с нами по указанному номеру телефона.",
+        en:"Thank you, {n}! The application is not sent, so please contact us using the phone number shown."}
+  };
+  var IDX={uz:-1,ru:0,en:1};
+  var lang='uz';
+  try{var sv=localStorage.getItem('kamalak-lang');if(sv&&IDX.hasOwnProperty(sv))lang=sv}catch(e){}
+
+  window.kMsg=function(kind,name){return MSG[kind][lang].replace('{n}',name||'')};
+
+  // tarjima qilinadigan matn tugunlari
+  var nodes=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+  var n;
+  while((n=walker.nextNode())){
+    var p=n.parentNode;if(!p||p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='TITLE')continue;
+    var t=n.nodeValue.trim();
+    if(D.hasOwnProperty(t)){nodes.push({n:n,k:t,lead:n.nodeValue.match(/^\s*/)[0],trail:n.nodeValue.match(/\s*$/)[0]})}
+    else if(t==='yosh'&&p.tagName==='SMALL'){nodes.push({n:n,k:'yosh',small:true,lead:'',trail:''})}
+  }
+  var attrs=[];
+  [].forEach.call(document.querySelectorAll('[aria-label],[placeholder],[title]'),function(el){
+    ['aria-label','placeholder','title'].forEach(function(a){
+      var v=el.getAttribute(a);if(v&&D.hasOwnProperty(v))attrs.push({el:el,a:a,k:v});
+    });
+  });
+
+  function ruYears(prev){var m=(prev||'').match(/(\d+)\s*$/);var x=m?parseInt(m[1],10):0;return x>=2&&x<=4?'года':'лет'}
+
+  function applyLang(){
+    var i=IDX[lang];
+    nodes.forEach(function(o){
+      var txt;
+      if(o.small){txt=lang==='uz'?'yosh':lang==='en'?'years':ruYears(o.n.parentNode.previousSibling&&o.n.parentNode.previousSibling.nodeValue)}
+      else txt=lang==='uz'?o.k:D[o.k][i];
+      o.n.nodeValue=o.lead+txt+o.trail;
+    });
+    attrs.forEach(function(o){o.el.setAttribute(o.a,lang==='uz'?o.k:D[o.k][i])});
+    document.getElementById('h1').innerHTML=H1[lang];
+    document.documentElement.lang=lang;
+    var t={uz:"Kamalak Ko'zmunchoq — bolalar bog'chasi",ru:"Камалак Кўзмунчок — детский сад",en:"Kamalak Ko’zmunchoq — kindergarten"};
+    document.title=t[lang];
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+    var m=document.getElementById('msg');
+    if(m&&!m.hidden&&m.dataset.kind)m.textContent=window.kMsg(m.dataset.kind,m.dataset.name);
+    tick();
+  }
+
+  // Toshkent vaqti (UTC+5, yozgi/qishki vaqt yo'q)
+  var WD={uz:['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'],
+          ru:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],
+          en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+  function two(x){return x<10?'0'+x:''+x}
+  var elDt=document.querySelector('.clock .dt'),elTm=document.querySelector('.clock .tm');
+  function tick(){
+    var d=new Date(Date.now()+5*3600*1000);
+    var y=d.getUTCFullYear(),mo1=d.getUTCMonth()+1,dd=d.getUTCDate(),wd=d.getUTCDay();
+    elDt.innerHTML='<span class="wd">'+WD[lang][wd]+', </span>'+dd+'.'+mo1+'.'+y;
+    elTm.textContent=two(d.getUTCHours())+':'+two(d.getUTCMinutes())+':'+two(d.getUTCSeconds());
+  }
+
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){
+    b.addEventListener('click',function(){
+      lang=b.dataset.lang;
+      try{localStorage.setItem('kamalak-lang',lang)}catch(e){}
+      applyLang();
+    });
+  });
+  applyLang();
+  setInterval(tick,1000);
+})();
+</script>
+
+</body></html>
